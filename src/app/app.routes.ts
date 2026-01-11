@@ -1,5 +1,4 @@
 import {Routes} from '@angular/router';
-import {AppComponent} from './app.component';
 import {TodoItemsOverviewPageComponent} from '../todo-items-overview-page/todo-items-overview-page.component';
 import {CompletedTasksPageComponent} from '../completed-tasks-page/completed-tasks-page.component';
 import {FutureTodoItemsPageComponent} from '../future-todo-items-page/future-todo-items-page.component';
