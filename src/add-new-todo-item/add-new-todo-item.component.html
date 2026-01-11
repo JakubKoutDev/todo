@@ -9,6 +9,7 @@
       matInput
       placeholder="What needs to be done?"
       autocomplete="off"
+      [formControl]="newTodoItemForm"
     />
   </mat-form-field>
 
@@ -16,6 +17,7 @@
     mat-raised-button
     color="primary"
     class="add-todo-button"
+    [disabled]="newTodoItemForm.invalid"
   >
     Add
   </button>
