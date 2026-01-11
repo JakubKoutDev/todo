@@ -1,6 +1,6 @@
 import {Routes} from '@angular/router';
 import {AppComponent} from './app.component';
-import {TodoItemsOverviewComponent} from '../todo-items-overview/todo-items-overview.component';
+import {TodoItemsOverviewPageComponent} from '../todo-items-overview-page/todo-items-overview-page.component';
 import {CompletedTasksPageComponent} from '../completed-tasks-page/completed-tasks-page.component';
 import {FutureTodoItemsPageComponent} from '../future-todo-items-page/future-todo-items-page.component';
 import {DeletedTodoItemsPageComponent} from '../deleted-todo-items-page/deleted-todo-items-page.component';
@@ -9,7 +9,7 @@ export const routes: Routes = [
   {
     path: '',
     title: "Todo items overview",
-    component: TodoItemsOverviewComponent,
+    component: TodoItemsOverviewPageComponent,
   },
   {
     path: "completed-tasks",

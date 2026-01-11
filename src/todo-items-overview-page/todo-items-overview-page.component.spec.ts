@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TodoItemsOverviewComponent } from './todo-items-overview.component';
+import { TodoItemsOverviewPageComponent } from './todo-items-overview-page.component';
 
 describe('TodoItemsOverviewComponent', () => {
-  let component: TodoItemsOverviewComponent;
-  let fixture: ComponentFixture<TodoItemsOverviewComponent>;
+  let component: TodoItemsOverviewPageComponent;
+  let fixture: ComponentFixture<TodoItemsOverviewPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TodoItemsOverviewComponent]
+      imports: [TodoItemsOverviewPageComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TodoItemsOverviewComponent);
+    fixture = TestBed.createComponent(TodoItemsOverviewPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
