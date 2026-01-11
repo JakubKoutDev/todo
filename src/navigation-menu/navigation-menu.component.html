@@ -1,5 +1,21 @@
-<div>
-  <a routerLink="/">Overview</a>
-  <a routerLink="completed-tasks-overview">Completed tasks</a>
-</div>
+
+
+<mat-toolbar color="primary" class="todo-nav">
+  <span class="app-title">Todo</span>
+  <nav class="nav-links">
+    <a mat-button routerLink="/" routerLinkActive="active-link">
+      Overview
+    </a>
+    <a mat-button routerLink="/completed-tasks" routerLinkActive="active-link">
+      Completed
+    </a>
+    <a mat-button routerLink="/future-tasks" routerLinkActive="active-link">
+      Future
+    </a>
+    <a mat-button routerLink="/deleted-tasks" routerLinkActive="active-link">
+      Deleted
+    </a>
+  </nav>
+
+</mat-toolbar>
 <router-outlet></router-outlet>
