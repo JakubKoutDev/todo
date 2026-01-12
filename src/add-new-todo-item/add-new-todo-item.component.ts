@@ -22,16 +22,19 @@ import {ITodoItem} from '../model/interface/todo-item.interface';
   templateUrl: './add-new-todo-item.component.html',
   styleUrl: './add-new-todo-item.component.scss'
 })
-export class AddNewTodoItemComponent implements OnInit{
+export class AddNewTodoItemComponent implements OnInit {
   newTodoItemForm = new FormControl("", {
     nonNullable: true,
     validators: [Validators.required],
   })
 
-  constructor(private readonly todoService: TodoService) {}
-todos$: Observable<ITodoItem[]> | undefined
+  constructor(private readonly todoService: TodoService) {
+  }
+
+  todos$: Observable<ITodoItem[]> | undefined
+
   ngOnInit() {
-  this.todos$ = this.todoService.todos$
+    this.todos$ = this.todoService.todos$
   }
 
   addTodo(): void {
