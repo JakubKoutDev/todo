@@ -10,6 +10,7 @@
       placeholder="What needs to be done?"
       autocomplete="off"
       [formControl]="newTodoItemForm"
+      (keyup.enter)="addTodo()"
     />
   </mat-form-field>
 
@@ -18,7 +19,12 @@
     color="primary"
     class="add-todo-button"
     [disabled]="newTodoItemForm.invalid"
+    (click)="addTodo()"
   >
     Add
   </button>
+</div>
+
+<div *ngFor="let todo of todos$ | async">
+  {{todo.title}} {{todo.status}}
 </div>

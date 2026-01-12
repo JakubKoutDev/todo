@@ -1,6 +1,7 @@
-import {ITodoItem} from '../model/interface/todo-item.interface';
+import {ITodoItem, } from '../model/interface/todo-item.interface';
 import {BehaviorSubject} from 'rxjs';
 import {Injectable} from '@angular/core';
+import {TodoItemStatus} from '../model/enum/todo-item-status.enum';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +25,7 @@ export class TodoService {
     const newTodo: ITodoItem = {
       id: this.nextId++,
       title: trimmedTitle,
-      status: 'active'
+      status: TodoItemStatus.Active
     };
 
     const currentTodos = this.todosSubject.value;
