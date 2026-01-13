@@ -1,0 +1,22 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 8px 12px;
+  border-radius: 8px;
+
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+
+  mat-icon {
+    transition: color 0.2s ease;
+  }
+}
+
+.title {
+  flex: 1;
+}

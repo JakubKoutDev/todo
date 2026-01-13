@@ -3,7 +3,6 @@ import {MatButton} from "@angular/material/button";
 import {MatFormField, MatInput, MatLabel} from "@angular/material/input";
 import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TodoService} from '../service/add-new-todo-item.service';
-import {AsyncPipe, NgForOf} from '@angular/common';
 import {Observable} from 'rxjs';
 import {ITodoItem} from '../model/interface/todo-item.interface';
 
@@ -16,8 +15,6 @@ import {ITodoItem} from '../model/interface/todo-item.interface';
     MatLabel,
     MatFormField,
     ReactiveFormsModule,
-    AsyncPipe,
-    NgForOf
   ],
   templateUrl: './add-new-todo-item.component.html',
   styleUrl: './add-new-todo-item.component.scss'
