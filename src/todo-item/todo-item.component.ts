@@ -7,6 +7,7 @@ import {TodoService} from '../service/add-new-todo-item.service';
 import {Observable} from 'rxjs';
 import {ITodoItem} from '../model/interface/todo-item.interface';
 import {TodoItemStatus} from "../model/enum/todo-item-status.enum";
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'app-todo-item',
@@ -24,7 +25,7 @@ export class TodoItemComponent implements OnInit{
 
   public isEditing = false;
 
-  constructor(private readonly todoService: TodoService) {
+  constructor(private readonly todoService: TodoService, private readonly snackBar: MatSnackBar) {
   }
   todos$: Observable<ITodoItem[]> | undefined
 
@@ -34,6 +35,11 @@ export class TodoItemComponent implements OnInit{
 
   deleteTodo(){
     this.todoService.deleteTodo(this.todo.id)
+    this.snackBar.open("Todo item deleted. It can be found on the 'Deleted' page", "", {
+      duration: 3000,
+      horizontalPosition: 'right',
+      verticalPosition: 'top',
+    })
   }
 
   protected readonly TodoItemStatus = TodoItemStatus;
