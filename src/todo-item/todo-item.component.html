@@ -1,20 +1,16 @@
-<div *ngFor="let todo of todos$ | async">
-  <div class="todo-item">
+<div class="todo-item">
     <button mat-icon-button aria-label="Mark as completed">
-      <mat-icon>
-        {{ todo.status === 'completed' ? 'check_circle' : 'radio_button_unchecked' }}
-      </mat-icon>
+        <mat-icon>
+            {{ todo.status === TodoItemStatus.Completed ? 'check_circle' : 'radio_button_unchecked' }}
+        </mat-icon>
     </button>
 
     <div class="title">
-      <span *ngIf="!isEditing">{{ todo.title }}</span>
-      <input *ngIf="isEditing" matInput autofocus/>
+        <span *ngIf="!isEditing">{{ todo.title }}</span>
+        <input *ngIf="isEditing" matInput autofocus/>
     </div>
     <button mat-icon-button color="warn" aria-label="Delete todo">
-      <mat-icon>delete</mat-icon>
+        <mat-icon (click)="deleteTodo()">delete</mat-icon>
     </button>
-  </div>
-
-  <!--    <app-todo-item></app-todo-item>-->
 </div>
 

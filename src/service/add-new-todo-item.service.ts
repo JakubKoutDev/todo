@@ -33,15 +33,15 @@ export class TodoService {
     }
 
     deleteTodo(id: number) {
-        this.updateTodo(id, todo => ({
-            ...todo,
-            status: TodoItemStatus.Deleted
-        }))
+        this.updateTodo(id, todo =>
+            ({...todo, status: TodoItemStatus.Deleted})
+        )
     }
 
     private updateTodo(id: number, updater: (todo: ITodoItem) => ITodoItem): void {
         this.todosSubject.next(
-            this.todosSubject.value.map(todo => todo.id === id ? updater(todo) : todo)
+            this.todosSubject.value.map(todo =>
+                todo.id === id ? updater(todo) : todo)
         )
     }
 }

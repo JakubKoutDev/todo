@@ -2,10 +2,11 @@ import {Component, Input, OnInit} from '@angular/core';
 import {MatIcon} from '@angular/material/icon';
 import {MatIconButton} from '@angular/material/button';
 import {MatInput} from '@angular/material/input';
-import {AsyncPipe, NgForOf, NgIf} from '@angular/common';
+import { NgIf} from '@angular/common';
 import {TodoService} from '../service/add-new-todo-item.service';
 import {Observable} from 'rxjs';
 import {ITodoItem} from '../model/interface/todo-item.interface';
+import {TodoItemStatus} from "../model/enum/todo-item-status.enum";
 
 @Component({
   selector: 'app-todo-item',
@@ -14,13 +15,13 @@ import {ITodoItem} from '../model/interface/todo-item.interface';
     MatIconButton,
     MatInput,
     NgIf,
-    AsyncPipe,
-    NgForOf
   ],
   templateUrl: './todo-item.component.html',
   styleUrl: './todo-item.component.scss'
 })
 export class TodoItemComponent implements OnInit{
+  @Input({required:true}) todo!: ITodoItem
+
   public isEditing = false;
 
   constructor(private readonly todoService: TodoService) {
@@ -30,4 +31,10 @@ export class TodoItemComponent implements OnInit{
   ngOnInit() {
     this.todos$ = this.todoService.todos$
   }
+
+  deleteTodo(){
+    this.todoService.deleteTodo(this.todo.id)
+  }
+
+  protected readonly TodoItemStatus = TodoItemStatus;
 }
