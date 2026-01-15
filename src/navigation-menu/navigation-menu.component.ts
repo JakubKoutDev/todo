@@ -7,7 +7,6 @@ import {MatAnchor} from '@angular/material/button';
   selector: 'app-navigation-menu',
   imports: [
     RouterLink,
-    RouterOutlet,
     MatToolbar,
     MatAnchor,
     RouterLinkActive
