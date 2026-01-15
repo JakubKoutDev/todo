@@ -4,44 +4,54 @@ import {Injectable} from '@angular/core';
 import {TodoItemStatus} from '../model/enum/todo-item-status.enum';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class TodoService {
 
-    // Contains an array of todo items
-    private readonly todosSubject = new BehaviorSubject<ITodoItem[]>([]);
+  // Contains an array of todo items
+  private readonly todosSubject = new BehaviorSubject<ITodoItem[]>([]);
 
-    // Exposing the BehaviorSubject as a simple Observable for other services
-    readonly todos$ = this.todosSubject.asObservable();
+  // Exposing the BehaviorSubject as a simple Observable for other services
+  readonly todos$ = this.todosSubject.asObservable();
 
-    private nextId = 1;
+  private nextId = 1;
 
-    addTodo(title: string): void {
-        const trimmedTitle = title.trim();
-        if (!trimmedTitle) {
-            return;
-        }
-
-        const newTodo: ITodoItem = {
-            id: this.nextId++,
-            title: trimmedTitle,
-            status: TodoItemStatus.Active
-        };
-
-        const currentTodos = this.todosSubject.value;
-        this.todosSubject.next([...currentTodos, newTodo]);
+  addTodo(title: string): void {
+    const trimmedTitle = title.trim();
+    if (!trimmedTitle) {
+      return;
     }
 
-    deleteTodo(id: number) {
-        this.updateTodo(id, todo =>
-            ({...todo, status: TodoItemStatus.Deleted})
-        )
-    }
+    const newTodo: ITodoItem = {
+      id: this.nextId++,
+      title: trimmedTitle,
+      status: TodoItemStatus.Active
+    };
 
-    private updateTodo(id: number, updater: (todo: ITodoItem) => ITodoItem): void {
-        this.todosSubject.next(
-            this.todosSubject.value.map(todo =>
-                todo.id === id ? updater(todo) : todo)
-        )
-    }
+    const currentTodos = this.todosSubject.value;
+    this.todosSubject.next([...currentTodos, newTodo]);
+  }
+
+  deleteTodo(id: number) {
+    this.updateTodo(id, todo =>
+      ({...todo, status: TodoItemStatus.Deleted})
+    )
+  }
+
+  public updateTodoItemTitle(id: number, title: string) {
+    const trimmedTitle = title.trim();
+    if (!trimmedTitle) return
+
+    this.updateTodo(id, todo => ({
+      ...todo,
+      title: trimmedTitle
+    }))
+  }
+
+  private updateTodo(id: number, updater: (todo: ITodoItem) => ITodoItem): void {
+    this.todosSubject.next(
+      this.todosSubject.value.map(todo =>
+        todo.id === id ? updater(todo) : todo)
+    )
+  }
 }
