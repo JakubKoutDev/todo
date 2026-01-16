@@ -54,4 +54,10 @@ export class TodoService {
         todo.id === id ? updater(todo) : todo)
     )
   }
+
+  hasTodoWithTitle(title: string): boolean {
+    const normalizedTitle = title.trim().toLowerCase()
+
+    return this.todosSubject.value.some(todo => todo.status !== "deleted" && todo.title.trim().toLowerCase() === normalizedTitle)
+  }
 }
