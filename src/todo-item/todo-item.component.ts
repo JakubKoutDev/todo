@@ -12,54 +12,69 @@ import {MatDialog} from "@angular/material/dialog";
 import {ConfirmDeleteDialogComponent} from "../confirm-delete-dialog/confirm-delete-dialog.component";
 import {SnackbarMessages} from "../const/snackbar-messages.const";
 import {SnackbarConfig} from "../const/snackbar-config.const";
+import {FormControl, ReactiveFormsModule} from '@angular/forms';
 
 @Component({
-    selector: 'app-todo-item',
-    imports: [
-        MatIcon,
-        MatIconButton,
-        MatInput,
-        NgIf,
-    ],
-    templateUrl: './todo-item.component.html',
-    styleUrl: './todo-item.component.scss'
+  selector: 'app-todo-item',
+  imports: [
+    MatIcon,
+    MatIconButton,
+    MatInput,
+    NgIf,
+    ReactiveFormsModule,
+  ],
+  templateUrl: './todo-item.component.html',
+  styleUrl: './todo-item.component.scss'
 })
 export class TodoItemComponent implements OnInit {
-    @Input({required: true}) todo!: ITodoItem
+  @Input({required: true}) todo!: ITodoItem
+  titleControl = new FormControl('', {nonNullable: true});
+  public isEditing = false;
 
-    public isEditing = false;
+  constructor(private readonly todoService: TodoService, private readonly snackBar: MatSnackBar,
+              private readonly dialog: MatDialog,) {
+  }
 
-    constructor(private readonly todoService: TodoService, private readonly snackBar: MatSnackBar,
-                private readonly dialog: MatDialog,) {
-    }
+  todos$: Observable<ITodoItem[]> | undefined
 
-    todos$: Observable<ITodoItem[]> | undefined
+  ngOnInit() {
+    this.todos$ = this.todoService.todos$
+  }
 
-    ngOnInit() {
-        this.todos$ = this.todoService.todos$
-    }
+  onTodoItemDelete() {
+    this.showDeleteTodoConfirmationDialog().afterClosed().subscribe(result => {
+      if (!result) return
+      this.deleteTodo()
+      this.showSnackbarMessage("delete")
+    })
+  }
 
-    onTodoItemDelete() {
-        this.showDeleteTodoConfirmationDialog().afterClosed().subscribe(result => {
-            if (!result) return
-            this.deleteTodo()
-            this.showSnackbarMessage("delete")
-        })
-    }
+  deleteTodo() {
+    this.todoService.deleteTodo(this.todo.id)
+  }
 
-    deleteTodo() {
-        this.todoService.deleteTodo(this.todo.id)
-    }
+  showDeleteTodoConfirmationDialog() {
+    return this.dialog.open(ConfirmDeleteDialogComponent, {width: '300px', disableClose: true})
+  }
 
-    showDeleteTodoConfirmationDialog() {
-        return this.dialog.open(ConfirmDeleteDialogComponent, {width: '300px', disableClose: true})
-    }
+  showSnackbarMessage(operation: "delete" | "complete") {
+    if (operation === "delete") this.snackBar.open(SnackbarMessages.DeleteTodo, "", SnackbarConfig)
+    else if (operation === "complete") this.snackBar.open(SnackbarMessages.CompleteTodo, "", SnackbarConfig)
 
-    showSnackbarMessage(operation: "delete" | "complete") {
-        if (operation === "delete") this.snackBar.open(SnackbarMessages.DeleteTodo, "", SnackbarConfig)
-        else if (operation === "complete") this.snackBar.open(SnackbarMessages.CompleteTodo, "", SnackbarConfig)
+  }
 
-    }
+  protected readonly TodoItemStatus = TodoItemStatus;
 
-    protected readonly TodoItemStatus = TodoItemStatus;
+  startEditing(): void {
+    if (this.todo.status === 'completed') return;
+    this.isEditing = true;
+    this.titleControl.setValue(this.todo.title);
+  }
+
+  saveTitle(): void {
+    if (!this.isEditing) return;
+
+    this.todoService.updateTodoItemTitle(this.todo.id, this.titleControl.value);
+    this.isEditing = false;
+  }
 }
