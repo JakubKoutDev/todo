@@ -5,6 +5,9 @@ import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TodoService} from '../service/add-new-todo-item.service';
 import {Observable} from 'rxjs';
 import {ITodoItem} from '../model/interface/todo-item.interface';
+import {MatDialog, MatDialogRef} from '@angular/material/dialog';
+import {DialogComponent} from '../dialog/dialog.component';
+import {dialogTodoItemNameAlreadyExists} from '../const/dialog-config.const';
 
 @Component({
   selector: 'app-add-new-todo-item',
@@ -25,7 +28,7 @@ export class AddNewTodoItemComponent implements OnInit {
     validators: [Validators.required],
   })
 
-  constructor(private readonly todoService: TodoService) {
+  constructor(private readonly todoService: TodoService, private dialog: MatDialog) {
   }
 
   todos$: Observable<ITodoItem[]> | undefined
@@ -39,7 +42,15 @@ export class AddNewTodoItemComponent implements OnInit {
       return;
     }
 
+    const todoTitle = this.newTodoItemForm.value.trim()
+
+    if (this.todoService.hasTodoWithTitle(todoTitle)) {
+      this.dialog.open(DialogComponent, dialogTodoItemNameAlreadyExists)
+      return;
+    }
+
     this.todoService.addTodo(this.newTodoItemForm.value);
+
     this.newTodoItemForm.reset();
   }
 }

@@ -14,6 +14,8 @@ import {SnackbarMessages} from "../const/snackbar-messages.const";
 import {SnackbarConfig} from "../const/snackbar-config.const";
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {DialogComponent} from '../dialog/dialog.component';
+import {DialogMessages} from '../const/dialog-messages.const';
+import {dialogConfirmDeleteTodoItem} from '../const/dialog-config.const';
 
 @Component({
   selector: 'app-todo-item',
@@ -55,14 +57,7 @@ export class TodoItemComponent implements OnInit {
   }
 
   showDeleteTodoConfirmationDialog() {
-    return this.dialog.open(DialogComponent, {
-      width: '300px', disableClose: true, data: {
-        title: "Delete todo?",
-        message: "Are you sure you want to delete this todo item?",
-        confirmText: "Delete",
-        cancelText: "Cancel",
-      }
-    })
+    return this.dialog.open(DialogComponent, dialogConfirmDeleteTodoItem)
   }
 
   showSnackbarMessage(operation: "delete" | "complete") {
