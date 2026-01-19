@@ -55,9 +55,12 @@ export class TodoService {
     )
   }
 
-  hasTodoWithTitle(title: string): boolean {
+  hasTodoWithTitle(title: string, excludeId?: number): boolean {
     const normalizedTitle = title.trim().toLowerCase()
 
-    return this.todosSubject.value.some(todo => todo.status !== "deleted" && todo.title.trim().toLowerCase() === normalizedTitle)
+    if (excludeId) {
+      return this.todosSubject.value.some(todo => todo.status !== "deleted" && todo.id !== excludeId && todo.title.trim().toLowerCase() === normalizedTitle)
+    } else return this.todosSubject.value.some(todo => todo.status !== "deleted" && todo.title.trim().toLowerCase() === normalizedTitle)
   }
+
 }
