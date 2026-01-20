@@ -15,7 +15,7 @@ import {SnackbarConfig} from "../const/snackbar-config.const";
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {DialogComponent} from '../dialog/dialog.component';
 import {DialogMessages} from '../const/dialog-messages.const';
-import {dialogConfirmDeleteTodoItem} from '../const/dialog-config.const';
+import {dialogConfirmDeleteTodoItem, dialogTodoItemNameAlreadyExists} from '../const/dialog-config.const';
 
 @Component({
   selector: 'app-todo-item',
@@ -77,6 +77,19 @@ export class TodoItemComponent implements OnInit {
   saveTitle(): void {
     if (!this.isEditing) return;
 
+    const newTitle = this.titleControl.value.trim();
+
+    if (!newTitle) {
+      this.isEditing = false;
+      return
+    }
+
+    if (this.todoService.hasTodoWithTitle(newTitle, this.todo.id)) {
+      this.dialog.open(DialogComponent, dialogTodoItemNameAlreadyExists)
+
+      // Returning so user stays in edit mode
+      return;
+    }
     this.todoService.updateTodoItemTitle(this.todo.id, this.titleControl.value);
     this.isEditing = false;
   }
