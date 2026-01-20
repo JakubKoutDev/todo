@@ -77,20 +77,43 @@ export class TodoItemComponent implements OnInit {
   saveTitle(): void {
     if (!this.isEditing) return;
 
-    const newTitle = this.titleControl.value.trim();
+    const newTitle = this.getTrimmedTitle();
 
-    if (!newTitle) {
-      this.isEditing = false;
-      return
-    }
-
-    if (this.todoService.hasTodoWithTitle(newTitle, this.todo.id)) {
-      this.dialog.open(DialogComponent, dialogTodoItemNameAlreadyExists)
-
-      // Returning so user stays in edit mode
+    if (this.shouldCancelEditing(newTitle)) {
+      this.stopEditing();
       return;
     }
-    this.todoService.updateTodoItemTitle(this.todo.id, this.titleControl.value);
+
+    if (this.isDuplicateTitle(newTitle)) {
+      this.showDuplicateTitleDialog();
+      return; // stay in edit mode
+    }
+
+    this.updateTitle(newTitle);
+    this.stopEditing();
+  }
+
+  private getTrimmedTitle(): string {
+    return this.titleControl.value.trim();
+  }
+
+  private shouldCancelEditing(title: string): boolean {
+    return title.length === 0;
+  }
+
+  private isDuplicateTitle(title: string): boolean {
+    return this.todoService.hasTodoWithTitle(title, this.todo.id);
+  }
+
+  private updateTitle(title: string): void {
+    this.todoService.updateTodoItemTitle(this.todo.id, title);
+  }
+
+  private stopEditing(): void {
     this.isEditing = false;
+  }
+
+  private showDuplicateTitleDialog(): void {
+    this.dialog.open(DialogComponent, dialogTodoItemNameAlreadyExists);
   }
 }
