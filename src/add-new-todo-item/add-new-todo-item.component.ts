@@ -53,4 +53,5 @@ export class AddNewTodoItemComponent implements OnInit {
 
     this.newTodoItemForm.reset();
   }
+
 }

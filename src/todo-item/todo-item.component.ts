@@ -116,4 +116,8 @@ export class TodoItemComponent implements OnInit {
   private showDuplicateTitleDialog(): void {
     this.dialog.open(DialogComponent, dialogTodoItemNameAlreadyExists);
   }
+
+  toggleCompleted(): void {
+    this.todoService.toggleCompleted(this.todo.id)
+  }
 }

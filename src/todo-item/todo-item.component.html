@@ -1,5 +1,5 @@
 <div class="todo-item" [class.completed]="todo.status===TodoItemStatus.Completed">
-    <button mat-icon-button   aria-label="Mark as completed">
+    <button mat-icon-button (click)="toggleCompleted()"   aria-label="Mark as completed">
         <mat-icon>
             {{ todo.status === TodoItemStatus.Completed ? 'check_circle' : 'radio_button_unchecked' }}
         </mat-icon>

@@ -63,4 +63,11 @@ export class TodoService {
     } else return this.todosSubject.value.some(todo => todo.status !== "deleted" && todo.title.trim().toLowerCase() === normalizedTitle)
   }
 
+  toggleCompleted(id: number) {
+    this.todosSubject.next(
+      this.todosSubject.value.map(todo =>
+        todo.id === id ? {...todo, status: todo.status === TodoItemStatus.Completed ? TodoItemStatus.Active : TodoItemStatus.Completed} : todo)
+    )
+  }
+
 }
