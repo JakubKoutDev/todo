@@ -4,7 +4,7 @@ import {TodoItemComponent} from "../todo-item/todo-item.component";
 import {TodoService} from "../service/add-new-todo-item.service";
 import {map, Observable} from "rxjs";
 import {ITodoItem} from "../model/interface/todo-item.interface";
-import {AsyncPipe, NgForOf} from "@angular/common";
+import {AsyncPipe, NgForOf, NgIf} from "@angular/common";
 import {TodoItemStatus} from "../model/enum/todo-item-status.enum";
 
 @Component({
@@ -14,19 +14,27 @@ import {TodoItemStatus} from "../model/enum/todo-item-status.enum";
     TodoItemComponent,
     NgForOf,
     AsyncPipe,
+    NgIf,
   ],
   templateUrl: './todo-items-overview.component.html',
   styleUrl: './todo-items-overview.component.scss'
 })
-export class TodoItemsOverviewComponent implements OnInit{
+export class TodoItemsOverviewComponent implements OnInit {
 
-  constructor(private readonly todoService: TodoService) {
+  constructor(protected readonly todoService: TodoService) {
   }
+
   todos$: Observable<ITodoItem[]> | undefined
+
+  public isTodoListEmpty$!: Observable<boolean>
 
   ngOnInit() {
     this.todos$ = this.todoService.todos$.pipe(
-        map(todos => todos.filter(todo => todo.status !== TodoItemStatus.Deleted))
+      map(todos => todos.filter(todo => todo.status !== TodoItemStatus.Deleted))
     );
+
+    this.isTodoListEmpty$ = this.todos$.pipe(
+      map(todos => todos.length === 0)
+    )
   }
 }
