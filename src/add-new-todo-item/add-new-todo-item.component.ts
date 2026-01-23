@@ -1,13 +1,14 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, Inject, OnInit} from '@angular/core';
 import {MatButton} from "@angular/material/button";
 import {MatFormField, MatInput, MatLabel} from "@angular/material/input";
 import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
-import {TodoService} from '../service/add-new-todo-item.service';
+import {TodoService} from '../service/todo-service.service';
 import {Observable} from 'rxjs';
 import {ITodoItem} from '../model/interface/todo-item.interface';
-import {MatDialog, MatDialogRef} from '@angular/material/dialog';
+import {MatDialog, } from '@angular/material/dialog';
 import {DialogComponent} from '../dialog/dialog.component';
 import {dialogTodoItemNameAlreadyExists} from '../const/dialog-config.const';
+import {ITodoService, TODO_SERVICE} from '../model/interface/todo-service.interface';
 
 @Component({
   selector: 'app-add-new-todo-item',
@@ -19,6 +20,7 @@ import {dialogTodoItemNameAlreadyExists} from '../const/dialog-config.const';
     MatFormField,
     ReactiveFormsModule,
   ],
+  providers: [{provide: TODO_SERVICE, useExisting: TodoService}],
   templateUrl: './add-new-todo-item.component.html',
   styleUrl: './add-new-todo-item.component.scss'
 })
@@ -28,7 +30,7 @@ export class AddNewTodoItemComponent implements OnInit {
     validators: [Validators.required],
   })
 
-  constructor(private readonly todoService: TodoService, private dialog: MatDialog) {
+  constructor(@Inject(TODO_SERVICE) private readonly todoService: ITodoService,  private dialog: MatDialog) {
   }
 
   todos$: Observable<ITodoItem[]> | undefined

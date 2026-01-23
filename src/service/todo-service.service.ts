@@ -1,12 +1,13 @@
 import {ITodoItem,} from '../model/interface/todo-item.interface';
-import {BehaviorSubject, map, tap} from 'rxjs';
+import {BehaviorSubject} from 'rxjs';
 import {Injectable} from '@angular/core';
 import {TodoItemStatus} from '../model/enum/todo-item-status.enum';
+import {ITodoService} from '../model/interface/todo-service.interface';
 
 @Injectable({
   providedIn: 'root'
 })
-export class TodoService {
+export class TodoService implements ITodoService{
 
   // Contains an array of todo items
   private readonly todosSubject = new BehaviorSubject<ITodoItem[]>([]);
@@ -38,7 +39,7 @@ export class TodoService {
     )
   }
 
-  public updateTodoItemTitle(id: number, title: string) {
+  updateTodoItemTitle(id: number, title: string) {
     const trimmedTitle = title.trim();
     if (!trimmedTitle) return
 
@@ -55,6 +56,8 @@ export class TodoService {
     )
   }
 
+  // If renaming item (not creating a new one), ID must be provided in case user keeps the same title and saves,
+  // which would lead to the "Duplicate found" error if the ID is not excluded from consideration
   hasTodoWithTitle(title: string, excludeId?: number): boolean {
     const normalizedTitle = title.trim().toLowerCase()
 

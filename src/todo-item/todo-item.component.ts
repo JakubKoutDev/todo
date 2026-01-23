@@ -1,21 +1,20 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {MatIcon} from '@angular/material/icon';
 import {MatIconButton} from '@angular/material/button';
 import {MatInput} from '@angular/material/input';
 import {NgIf} from '@angular/common';
-import {TodoService} from '../service/add-new-todo-item.service';
+import {TodoService} from '../service/todo-service.service';
 import {Observable} from 'rxjs';
 import {ITodoItem} from '../model/interface/todo-item.interface';
 import {TodoItemStatus} from "../model/enum/todo-item-status.enum";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {MatDialog} from "@angular/material/dialog";
-import {ConfirmDeleteDialogComponent} from "../confirm-delete-dialog/confirm-delete-dialog.component";
 import {SnackbarMessages} from "../const/snackbar-messages.const";
 import {SnackbarConfig} from "../const/snackbar-config.const";
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {DialogComponent} from '../dialog/dialog.component';
-import {DialogMessages} from '../const/dialog-messages.const';
 import {dialogConfirmDeleteTodoItem, dialogTodoItemNameAlreadyExists} from '../const/dialog-config.const';
+import {ITodoService, TODO_SERVICE} from '../model/interface/todo-service.interface';
 
 @Component({
   selector: 'app-todo-item',
@@ -26,19 +25,26 @@ import {dialogConfirmDeleteTodoItem, dialogTodoItemNameAlreadyExists} from '../c
     NgIf,
     ReactiveFormsModule,
   ],
+  providers: [{provide: TODO_SERVICE, useExisting: TodoService}],
   templateUrl: './todo-item.component.html',
   styleUrl: './todo-item.component.scss'
 })
 export class TodoItemComponent implements OnInit {
-  @Input({required: true}) todo!: ITodoItem
-  titleControl = new FormControl('', {nonNullable: true});
-  public isEditing = false;
 
-  constructor(private readonly todoService: TodoService, private readonly snackBar: MatSnackBar,
+  @Input({required: true}) todo!: ITodoItem
+
+  titleControl = new FormControl('', {nonNullable: true});
+
+  isEditing = false;
+
+  todos$: Observable<ITodoItem[]> | undefined
+
+  protected readonly TodoItemStatus = TodoItemStatus;
+
+  constructor(@Inject(TODO_SERVICE) private readonly todoService: ITodoService, private readonly snackBar: MatSnackBar,
               private readonly dialog: MatDialog,) {
   }
 
-  todos$: Observable<ITodoItem[]> | undefined
 
   ngOnInit() {
     this.todos$ = this.todoService.todos$
@@ -61,12 +67,8 @@ export class TodoItemComponent implements OnInit {
   }
 
   showSnackbarMessage(operation: "delete" | "complete") {
-    if (operation === "delete") this.snackBar.open(SnackbarMessages.DeleteTodo, "", SnackbarConfig)
-    else if (operation === "complete") this.snackBar.open(SnackbarMessages.CompleteTodo, "", SnackbarConfig)
-
+    operation==="delete" ? this.snackBar.open(SnackbarMessages.DeleteTodo, "", SnackbarConfig) : this.snackBar.open(SnackbarMessages.CompleteTodo, "", SnackbarConfig)
   }
-
-  protected readonly TodoItemStatus = TodoItemStatus;
 
   startEditing(): void {
     if (this.todo.status === 'completed') return;
@@ -119,5 +121,6 @@ export class TodoItemComponent implements OnInit {
 
   toggleCompleted(): void {
     this.todoService.toggleCompleted(this.todo.id)
+    this.showSnackbarMessage("complete")
   }
 }
