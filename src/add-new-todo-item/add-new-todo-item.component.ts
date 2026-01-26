@@ -2,13 +2,13 @@ import {Component, Inject, OnInit} from '@angular/core';
 import {MatButton} from "@angular/material/button";
 import {MatFormField, MatInput, MatLabel} from "@angular/material/input";
 import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
-import {TodoService} from '../service/todo-service.service';
 import {Observable} from 'rxjs';
-import {ITodoItem} from '../model/interface/todo-item.interface';
 import {MatDialog, } from '@angular/material/dialog';
-import {DialogComponent} from '../dialog/dialog.component';
-import {dialogTodoItemNameAlreadyExists} from '../const/dialog-config.const';
-import {ITodoService, TODO_SERVICE} from '../model/interface/todo-service.interface';
+import {DialogComponent} from '../app/features/dialogs/dialog/dialog.component';
+import {ITodoItem} from '../app/core/model/interface/todo-item.interface';
+import {ITodoService, TODO_SERVICE} from '../app/core/model/interface/todo-service.interface';
+import {TodoService} from '../app/core/service/todo-service.service';
+import {DIALOG_TODO_ITEM_NAME_ALREADY_EXISTS} from '../app/const/dialog-config.const';
 
 @Component({
   selector: 'app-add-new-todo-item',
@@ -47,7 +47,7 @@ export class AddNewTodoItemComponent implements OnInit {
     const todoTitle = this.newTodoItemForm.value.trim()
 
     if (this.todoService.hasTodoWithTitle(todoTitle)) {
-      this.dialog.open(DialogComponent, dialogTodoItemNameAlreadyExists)
+      this.dialog.open(DialogComponent, DIALOG_TODO_ITEM_NAME_ALREADY_EXISTS)
       return;
     }
 

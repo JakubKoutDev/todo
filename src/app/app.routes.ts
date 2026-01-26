@@ -1,8 +1,8 @@
 import {Routes} from '@angular/router';
-import {TodoItemsOverviewPageComponent} from '../todo-items-overview-page/todo-items-overview-page.component';
-import {CompletedTasksPageComponent} from '../completed-tasks-page/completed-tasks-page.component';
-import {FutureTodoItemsPageComponent} from '../future-todo-items-page/future-todo-items-page.component';
-import {DeletedTodoItemsPageComponent} from '../deleted-todo-items-page/deleted-todo-items-page.component';
+import {TodoItemsOverviewPageComponent} from './pages/todo-items-overview-page/todo-items-overview-page.component';
+import {CompletedTasksPageComponent} from './pages/completed-tasks-page/completed-tasks-page.component';
+import {FutureTodoItemsPageComponent} from './pages/future-todo-items-page/future-todo-items-page.component';
+import {DeletedTodoItemsPageComponent} from './pages/deleted-todo-items-page/deleted-todo-items-page.component';
 
 export const routes: Routes = [
   {

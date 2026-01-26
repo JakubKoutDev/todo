@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterOutlet} from '@angular/router';
-import {NavigationMenuComponent} from '../navigation-menu/navigation-menu.component';
 import {AddNewTodoItemComponent} from '../add-new-todo-item/add-new-todo-item.component';
-import {ScaffoldingComponent} from '../scaffolding/scaffolding.component';
+import {NavigationMenuComponent} from './features/nav/navigation-menu/navigation-menu.component';
+import {ScaffoldingComponent} from './shared/ui/scaffolding/scaffolding.component';
 
 @Component({
   selector: 'app-root',
