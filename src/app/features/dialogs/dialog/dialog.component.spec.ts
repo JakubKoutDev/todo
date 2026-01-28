@@ -32,15 +32,15 @@ describe('DialogComponent', () => {
   it('should render title, message and buttons from dialog data', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('mat-dialog-title')?.textContent).toBe(MAT_DIALOG_MOCK_CONTENT.title);
+    expect(compiled.querySelector('mat-dialog-title')?.textContent?.trim()).toBe(MAT_DIALOG_MOCK_CONTENT.title);
 
-    expect(compiled.querySelector('mat-dialog-content')?.textContent)
+    expect(compiled.querySelector('mat-dialog-content')?.textContent?.trim())
       .toBe(MAT_DIALOG_MOCK_CONTENT.message);
 
-    expect(compiled.querySelector('#cancel-button')?.textContent)
+    expect(compiled.querySelector('#cancel-button')?.textContent?.trim())
       .toBe(MAT_DIALOG_MOCK_CONTENT.cancelText);
 
-    expect(compiled.querySelector('#confirm-button')?.textContent)
+    expect(compiled.querySelector('#confirm-button')?.textContent?.trim())
       .toBe(MAT_DIALOG_MOCK_CONTENT.confirmText);
   });
 
@@ -62,11 +62,21 @@ describe('DialogComponent', () => {
       ]
     }).compileComponents();
 
-    const fixture = TestBed.createComponent(DialogComponent);
-    fixture.detectChanges();
+    const noCancelButtonfixture = TestBed.createComponent(DialogComponent);
+    noCancelButtonfixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('#cancel-button'))
+    expect(noCancelButtonfixture.nativeElement.querySelector('#cancel-button'))
       .toBeNull();
+  });
+
+  it('should close dialog with true on confirm', () => {
+    component.confirm()
+    expect(component.dialogRef.close).toHaveBeenCalledWith(true);
+  });
+
+  it('should close dialog with false on cancel', () => {
+    component.cancel()
+    expect(component.dialogRef.close).toHaveBeenCalledWith(false);
   });
 
 });
