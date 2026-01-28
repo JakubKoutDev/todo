@@ -1,6 +1,10 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { DialogComponent } from './dialog.component';
+import {DialogComponent} from './dialog.component';
+import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
+import {IDialogData} from '../../../core/model/interface/dialog-data.interface';
+
+const MAT_DIALOG_MOCK_CONTENT: IDialogData = {title: "Name already exists", message: "Test message", confirmText: "OK", cancelText: "Cancel"}
 
 describe('DialogComponent', () => {
   let component: DialogComponent;
@@ -8,9 +12,13 @@ describe('DialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DialogComponent]
+      imports: [DialogComponent],
+      providers: [
+        {provide: MatDialogRef, useValue: {close: jasmine.createSpy("close")}},
+        {provide: MAT_DIALOG_DATA, useValue: MAT_DIALOG_MOCK_CONTENT},
+      ]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(DialogComponent);
     component = fixture.componentInstance;
@@ -20,4 +28,46 @@ describe('DialogComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should render title, message and buttons from dialog data', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('mat-dialog-title')?.textContent).toBe(MAT_DIALOG_MOCK_CONTENT.title);
+
+    expect(compiled.querySelector('mat-dialog-content')?.textContent)
+      .toBe(MAT_DIALOG_MOCK_CONTENT.message);
+
+    expect(compiled.querySelector('#cancel-button')?.textContent)
+      .toBe(MAT_DIALOG_MOCK_CONTENT.cancelText);
+
+    expect(compiled.querySelector('#confirm-button')?.textContent)
+      .toBe(MAT_DIALOG_MOCK_CONTENT.confirmText);
+  });
+
+  it('should not render cancel button when cancelText is not provided via dialog data', async () => {
+    TestBed.resetTestingModule();
+
+    await TestBed.configureTestingModule({
+      imports: [DialogComponent],
+      providers: [
+        {provide: MatDialogRef, useValue: {close: jasmine.createSpy('close')}},
+        {
+          provide: MAT_DIALOG_DATA,
+          useValue: {
+            title: 'Test',
+            message: 'Test',
+            confirmText: 'OK',
+          }
+        }
+      ]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(DialogComponent);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('#cancel-button'))
+      .toBeNull();
+  });
+
 });
+

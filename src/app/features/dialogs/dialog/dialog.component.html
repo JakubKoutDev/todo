@@ -5,11 +5,11 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button *ngIf="data.cancelText" mat-button (click)="cancel()">
+  <button *ngIf="data.cancelText" mat-button id="cancel-button" (click)="cancel()">
     {{data.cancelText}}
   </button>
 
-  <button mat-raised-button color="primary" (click)="confirm()">
+  <button mat-raised-button color="primary" id="confirm-button" (click)="confirm()">
     {{data.confirmText ?? 'OK' }}
   </button>
 </mat-dialog-actions>
