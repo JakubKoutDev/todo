@@ -14,6 +14,8 @@ describe('TodoItemsOverviewComponent', () => {
 
     fixture = TestBed.createComponent(TodoItemsOverviewComponent);
     component = fixture.componentInstance;
+
+    component.filter = () => "All";
     fixture.detectChanges();
   });
 

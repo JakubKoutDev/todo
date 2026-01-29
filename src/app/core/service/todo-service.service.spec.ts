@@ -11,6 +11,7 @@ describe('TodoService', () => {
   let service: TodoService;
 
   beforeEach(() => {
+    localStorage.clear()
     service = new TodoService();
   });
 
