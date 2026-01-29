@@ -1,6 +1,11 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { TodoItemsOverviewComponent } from './todo-items-overview.component';
+import {TodoItemsOverviewComponent} from './todo-items-overview.component';
+import {TODO_SERVICE} from '../../../core/model/interface/todo-service.interface';
+import {of} from 'rxjs';
+import {NgForOf, NgIf} from '@angular/common';
+import {TodoItemStubComponent} from '../../../stubs/todo-item-stub/todo-item-stub.component';
+import {ReactiveFormsModule} from '@angular/forms';
 
 describe('TodoItemsOverviewComponent', () => {
   let component: TodoItemsOverviewComponent;
@@ -8,9 +13,25 @@ describe('TodoItemsOverviewComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TodoItemsOverviewComponent]
+      imports: [TodoItemsOverviewComponent],
+      providers: [
+        { provide: TODO_SERVICE, useValue: { todos$: of([]) } }
+      ]
     })
-    .compileComponents();
+      .overrideComponent(TodoItemsOverviewComponent, {
+        set: {
+          imports: [
+            ReactiveFormsModule,
+            TodoItemStubComponent,
+            NgForOf,
+            NgIf,
+          ],
+          providers: [
+            { provide: TODO_SERVICE, useValue: { todos$: of([]) } }
+          ]
+        }
+      })
+      .compileComponents();
 
     fixture = TestBed.createComponent(TodoItemsOverviewComponent);
     component = fixture.componentInstance;

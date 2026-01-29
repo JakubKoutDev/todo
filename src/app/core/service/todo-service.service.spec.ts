@@ -1,5 +1,8 @@
 import { TodoService } from './todo-service.service';
 import {ITodoItem} from '../model/interface/todo-item.interface';
+import {TestBed} from '@angular/core/testing';
+import {APP_STORAGE} from '../model/interface/app-storage.interface';
+import {STORAGE_MOCK} from '../../shared/tests/storage-mock.const';
 
 function getTodos(service: TodoService){
   let todos: ITodoItem[] = []
@@ -7,12 +10,16 @@ function getTodos(service: TodoService){
   return todos
 }
 
+
 describe('TodoService', () => {
   let service: TodoService;
 
   beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [{provide: APP_STORAGE, useValue: STORAGE_MOCK}]
+    })
     localStorage.clear()
-    service = new TodoService();
+    service = TestBed.inject(TodoService);
   });
 
   it('should be created', () => {

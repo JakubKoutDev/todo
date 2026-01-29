@@ -2,12 +2,14 @@ import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { provideRouter} from '@angular/router';
 import {routes} from './app.routes';
+import {STORAGE_MOCK} from './shared/tests/storage-mock.const';
+import {APP_STORAGE} from './core/model/interface/app-storage.interface';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent, ],
-      providers: [provideRouter(routes)]
+      providers: [provideRouter(routes), {provide: APP_STORAGE, useValue: STORAGE_MOCK}],
     }).compileComponents();
   });
 

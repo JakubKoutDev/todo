@@ -1,7 +1,8 @@
 import {ITodoItem,} from '../model/interface/todo-item.interface';
-import {BehaviorSubject} from 'rxjs';
-import {Injectable} from '@angular/core';
+import {BehaviorSubject, Observable} from 'rxjs';
+import {Inject, Injectable} from '@angular/core';
 import {ITodoService} from '../model/interface/todo-service.interface';
+import {APP_STORAGE, IAppStorage} from '../model/interface/app-storage.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -11,15 +12,18 @@ export class TodoService implements ITodoService {
   private readonly STORAGE_KEY = "todos"
 
   // Contains an array of todo items
-  private readonly todosSubject = new BehaviorSubject<ITodoItem[]>(this.loadFromStorage());
+  private readonly todosSubject: BehaviorSubject<ITodoItem[]>;
 
   // Exposing the BehaviorSubject as a simple Observable for other services
-  readonly todos$ = this.todosSubject.asObservable();
+  readonly todos$: Observable<ITodoItem[]>;
 
   private nextId = 1;
 
-  constructor() {
-    const todos = this.todosSubject.value
+  constructor(@Inject(APP_STORAGE) private storage: IAppStorage) {
+    const todos = this.loadFromStorage()
+
+    this.todosSubject = new BehaviorSubject<ITodoItem[]>(todos);
+    this.todos$ = this.todosSubject.asObservable()
 
     // Must be set based on what data is present in localStorage
     this.nextId = todos.length ? Math.max(...todos.map(t => t.id)) + 1 : 1
@@ -80,7 +84,7 @@ export class TodoService implements ITodoService {
   }
 
   private loadFromStorage(): ITodoItem[] {
-    const raw = localStorage.getItem(this.STORAGE_KEY)
+    const raw = this.storage.getItem(this.STORAGE_KEY)
     if (!raw) return []
 
     try {
@@ -91,7 +95,7 @@ export class TodoService implements ITodoService {
   }
 
   private saveToStorage(todos: ITodoItem[]): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(todos))
+    this.storage.setItem(this.STORAGE_KEY, JSON.stringify(todos))
   }
 
   private setTodos(todos: ITodoItem[]) {

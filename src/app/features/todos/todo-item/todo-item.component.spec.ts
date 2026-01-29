@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TodoItemComponent } from './todo-item.component';
+import {APP_STORAGE} from '../../../core/model/interface/app-storage.interface';
+import {STORAGE_MOCK} from '../../../shared/tests/storage-mock.const';
 
 describe('TodoItemComponent', () => {
   let component: TodoItemComponent;
@@ -8,7 +10,8 @@ describe('TodoItemComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TodoItemComponent]
+      imports: [TodoItemComponent],
+      providers: [{provide: APP_STORAGE, useValue: STORAGE_MOCK}],
     })
     .compileComponents();
 
