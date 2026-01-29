@@ -13,7 +13,7 @@ import {DialogComponent} from '../../dialogs/dialog/dialog.component';
 import {MatDialog} from '@angular/material/dialog';
 import {SNACKBAR_MESSAGES,} from '../../../const/snackbar-messages.const';
 import {SNACKBAR_CONFIG} from '../../../const/snackbar-config.const';
-import {SnackbarMessageKey} from '../../../core/model/type/snackbar.types';
+import {SnackbarMessageKey} from '../../../core/model/type/snackbar.type';
 import {TODO_STATUS} from '../../../const/todo-status.const';
 import {DIALOG_CONFIRM_DELETE_ITEM, DIALOG_TODO_ITEM_NAME_ALREADY_EXISTS} from '../../../const/dialog-config.const';
 

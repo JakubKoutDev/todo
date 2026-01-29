@@ -1,11 +1,11 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, computed, Inject, Input} from '@angular/core';
 import {ReactiveFormsModule} from "@angular/forms";
 import {TodoItemComponent} from "../todo-item/todo-item.component";
-import {map, Observable} from "rxjs";
-import {AsyncPipe, NgForOf, NgIf} from "@angular/common";
+import {NgForOf, NgIf} from "@angular/common";
 import {ITodoService, TODO_SERVICE} from '../../../core/model/interface/todo-service.interface';
 import {TodoService} from '../../../core/service/todo-service.service';
-import {ITodoItem} from '../../../core/model/interface/todo-item.interface';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {FilterCriteria} from '../../../core/model/type/filter-criteria.type';
 
 @Component({
   selector: 'app-todo-items-overview',
@@ -13,30 +13,35 @@ import {ITodoItem} from '../../../core/model/interface/todo-item.interface';
     ReactiveFormsModule,
     TodoItemComponent,
     NgForOf,
-    AsyncPipe,
     NgIf,
   ],
   providers: [{provide: TODO_SERVICE, useExisting: TodoService}],
   templateUrl: './todo-items-overview.component.html',
   styleUrl: './todo-items-overview.component.scss'
 })
-export class TodoItemsOverviewComponent implements OnInit {
+export class TodoItemsOverviewComponent {
 
-  todos$: Observable<ITodoItem[]> | undefined
+  @Input({ required: true }) filter!: () => FilterCriteria;
 
-  public isTodoListEmpty$!: Observable<boolean>
+  readonly todos;
+  readonly filteredTodos;
+  readonly isTodoListEmpty;
 
-  constructor(@Inject(TODO_SERVICE) private readonly todoService: ITodoService) {
-  }
+  constructor(@Inject(TODO_SERVICE) todoService: ITodoService) {
+    this.todos = toSignal(todoService.todos$, { initialValue: [] });
 
-
-  ngOnInit() {
-    this.todos$ = this.todoService.todos$.pipe(
-      map(todos => todos.filter(todo => todo.status !== "deleted"))
+    this.filteredTodos = computed(() =>
+      this.todos()
+        .filter(todo => todo.status !== 'deleted')
+        .filter(todo => {
+          const f = this.filter();
+          if (f === 'All') return true;
+          return todo.status === f.toLowerCase();
+        })
     );
 
-    this.isTodoListEmpty$ = this.todos$.pipe(
-      map(todos => todos.length === 0)
-    )
+    this.isTodoListEmpty = computed(
+      () => this.filteredTodos().length === 0
+    );
   }
 }

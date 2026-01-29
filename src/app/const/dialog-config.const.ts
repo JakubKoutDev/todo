@@ -1,5 +1,5 @@
 import {DIALOG_MESSAGES} from './dialog-messages.const';
-import {DialogConfig, DialogTextContentType} from '../core/model/type/dialog.types';
+import {DialogConfig, DialogTextContentType} from '../core/model/type/dialog.type';
 
 export const DIALOG_DEFAULTS = {
   width: "300px",

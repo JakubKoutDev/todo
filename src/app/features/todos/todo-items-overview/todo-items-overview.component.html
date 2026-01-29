@@ -1,6 +1,6 @@
 
-<app-todo-item *ngFor="let todo of todos$ | async" [todo]="todo"></app-todo-item>
+<app-todo-item *ngFor="let todo of filteredTodos()" [todo]="todo"></app-todo-item>
 
-<ng-container *ngIf="isTodoListEmpty$ | async">
+<ng-container *ngIf="isTodoListEmpty()">
   <p style="color: lightslategrey; font-size: 1.8rem; font-weight: lighter" class="">List is empty. Create your first todo...</p>
 </ng-container>

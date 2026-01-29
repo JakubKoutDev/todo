@@ -1,4 +1,4 @@
-import {DialogTitles} from '../type/dialog.types';
+import {DialogTitles} from '../type/dialog.type';
 
 export interface IDialogData {
   title: DialogTitles;
