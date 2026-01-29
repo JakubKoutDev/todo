@@ -1,12 +1,11 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {AddNewTodoItemComponent} from './add-new-todo-item.component';
-import {ITodoService, TODO_SERVICE} from '../app/core/model/interface/todo-service.interface';
 import {of} from 'rxjs';
-import {TodoService} from '../app/core/service/todo-service.service';
 import {MatDialog} from '@angular/material/dialog';
-import {DialogComponent} from '../app/features/dialogs/dialog/dialog.component';
-import {DIALOG_TODO_ITEM_NAME_ALREADY_EXISTS} from '../app/const/dialog-config.const';
+import {ITodoService, TODO_SERVICE} from '../../core/model/interface/todo-service.interface';
+import {DialogComponent} from '../dialogs/dialog/dialog.component';
+import {DIALOG_TODO_ITEM_NAME_ALREADY_EXISTS} from '../../const/dialog-config.const';
 
 const TODO_SERVICE_MOCK: jasmine.SpyObj<ITodoService> = jasmine.createSpyObj('ITodoService', ['addTodo', 'hasTodoWithTitle'], {todos$: of([])})
 const MAT_DIALOG_MOCK = {open: jasmine.createSpy("open")}

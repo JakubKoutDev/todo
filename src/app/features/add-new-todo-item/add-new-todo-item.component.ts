@@ -4,11 +4,11 @@ import {MatFormField, MatInput, MatLabel} from "@angular/material/input";
 import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Observable} from 'rxjs';
 import {MatDialog, } from '@angular/material/dialog';
-import {DialogComponent} from '../app/features/dialogs/dialog/dialog.component';
-import {ITodoItem} from '../app/core/model/interface/todo-item.interface';
-import {ITodoService, TODO_SERVICE} from '../app/core/model/interface/todo-service.interface';
-import {TodoService} from '../app/core/service/todo-service.service';
-import {DIALOG_TODO_ITEM_NAME_ALREADY_EXISTS} from '../app/const/dialog-config.const';
+import {ITodoService, TODO_SERVICE} from '../../core/model/interface/todo-service.interface';
+import {TodoService} from '../../core/service/todo-service.service';
+import {ITodoItem} from '../../core/model/interface/todo-item.interface';
+import {DialogComponent} from '../dialogs/dialog/dialog.component';
+import {DIALOG_TODO_ITEM_NAME_ALREADY_EXISTS} from '../../const/dialog-config.const';
 
 @Component({
   selector: 'app-add-new-todo-item',
