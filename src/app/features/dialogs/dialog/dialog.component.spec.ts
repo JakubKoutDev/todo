@@ -32,7 +32,7 @@ describe('DialogComponent', () => {
   it('should render title, message and buttons from dialog data', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('mat-dialog-title')?.textContent?.trim()).toBe(MAT_DIALOG_MOCK_CONTENT.title);
+    expect(compiled.querySelector('.mat-mdc-dialog-title')?.textContent?.trim()).toBe(MAT_DIALOG_MOCK_CONTENT.title);
 
     expect(compiled.querySelector('mat-dialog-content')?.textContent?.trim())
       .toBe(MAT_DIALOG_MOCK_CONTENT.message);
