@@ -14,5 +14,4 @@ import {FilterCriteria} from '../../core/model/type/filter-criteria.type';
 })
 export class TodoItemsOverviewPageComponent {
   readonly filter = signal<FilterCriteria>('All');
-
 }
