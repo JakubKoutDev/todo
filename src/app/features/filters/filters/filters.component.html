@@ -1,0 +1,7 @@
+<div id="filters-section">
+  <mat-chip-listbox class="" aria-label="filters" [value]="selectedFilter" (change)="selectedFilter = $event.value">
+    @for (option of filterOptions; track option) {
+      <mat-chip-option [value]="option">{{ option }}</mat-chip-option>
+    }
+  </mat-chip-listbox>
+</div>
