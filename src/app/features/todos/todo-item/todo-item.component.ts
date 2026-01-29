@@ -125,8 +125,6 @@ export class TodoItemComponent implements OnInit {
   }
 
   get isTodoCompleted(){
-    console.log(this.todo.status === TODO_STATUS.COMPLETED, this.todo.status)
     return this.todo.status === TODO_STATUS.COMPLETED
-  //
   }
 }
