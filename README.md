@@ -1,5 +1,9 @@
 # Todo
 
+## Project description
+
+A simple frontend Angular todo app without any backend implementations. Data storage and persistance is managed in-memory with reactive approach (Angular Signals and RxJS) and browser storage. User can view, create, delete, complete and edit todo items. Angular Material is used for the app appearance. 
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.6.
 
 ## Development server
